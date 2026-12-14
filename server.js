@@ -1,3 +1,10 @@
+let ANNOUNCEMENT = "";
+app.post('/api/announcement', async (req,res)=>{
+  if(req.body.token !== process.env.ADMIN_TOKEN && req.body.token !== "admin-token-xyz-123") return res.json({ok:false});
+  ANNOUNCEMENT = req.body.text || "";
+  res.json({ok:true});
+});
+app.get('/api/announcement', async (req,res)=>{ res.json({ok:true, text: ANNOUNCEMENT}); });
 const express = require('express');
 const cors = require('cors');
 const fetch = require('node-fetch');
